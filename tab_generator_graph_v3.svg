@@ -1,0 +1,111 @@
+<svg viewBox="0 0 2000 1720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">Tab Generator multi-agent graph, v3</title>
+<desc id="desc">Audio pipeline feeds the tab generation agent, which passes through a heuristic evaluator and critic agent before human review; three distinct loop-back paths return to the generator depending on which stage triggers a revision.</desc>
+<style>
+  :root {
+    --node-neutral-bg: #ede7d9; --node-neutral-border: #8a8171; --node-neutral-text: #3a362c;
+    --node-gen-bg: #e4e0fb; --node-gen-border: #6558c9; --node-gen-text: #2f2670;
+    --node-eval-bg: #fbe9e0; --node-eval-border: #c9682f; --node-eval-text: #7a3413;
+    --node-human-bg: #fbe4ee; --node-human-border: #b8447a; --node-human-text: #6b1f42;
+    --edge: #8a8a8a; --edge-label: #55524a;
+  }
+  .node-rect { rx: 14; stroke-width: 2.5; }
+  .neutral { fill: var(--node-neutral-bg); stroke: var(--node-neutral-border); }
+  .gen { fill: var(--node-gen-bg); stroke: var(--node-gen-border); }
+  .eval { fill: var(--node-eval-bg); stroke: var(--node-eval-border); }
+  .human { fill: var(--node-human-bg); stroke: var(--node-human-border); }
+  .title-neutral { fill: var(--node-neutral-text); font-weight: 700; }
+  .title-gen { fill: var(--node-gen-text); font-weight: 700; }
+  .title-eval { fill: var(--node-eval-text); font-weight: 700; }
+  .title-human { fill: var(--node-human-text); font-weight: 700; }
+  .subtitle-neutral { fill: var(--node-neutral-text); opacity: 0.75; }
+  .subtitle-gen { fill: var(--node-gen-text); opacity: 0.8; }
+  .subtitle-eval { fill: var(--node-eval-text); opacity: 0.8; }
+  .subtitle-human { fill: var(--node-human-text); opacity: 0.8; }
+  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .node-title { font-size: 30px; text-anchor: middle; }
+  .node-sub { font-size: 20px; text-anchor: middle; }
+  .edge-path { fill: none; stroke: var(--edge); stroke-width: 2.5; marker-end: url(#arrow); }
+  .edge-label { font-size: 18px; fill: var(--edge-label); text-anchor: middle; }
+  .edge-label-bg { fill: #ffffff; opacity: 0.85; }
+</style>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="var(--edge)"/>
+  </marker>
+</defs>
+
+<!-- Node 1: Audio pipeline -->
+<rect class="node-rect neutral" x="700" y="30" width="600" height="110"/>
+<text class="node-title title-neutral" x="1000" y="75">Audio pipeline</text>
+<text class="node-sub subtitle-neutral" x="1000" y="110">Stems, key, tempo, note extraction</text>
+
+<!-- edge 1->2 -->
+<path class="edge-path" d="M1000,140 L1000,205"/>
+
+<!-- Node 2: Tab generation agent -->
+<rect class="node-rect gen" x="700" y="210" width="600" height="130"/>
+<text class="node-title title-gen" x="1000" y="255">Tab generation agent</text>
+<text class="node-sub subtitle-gen" x="1000" y="285">CSV + optional reference</text>
+<text class="node-sub subtitle-gen" x="1000" y="312">(URL or pasted text)</text>
+
+<!-- edge 2->3 -->
+<path class="edge-path" d="M1000,340 L1000,405"/>
+
+<!-- Node 3: Heuristic evaluator -->
+<rect class="node-rect eval" x="700" y="410" width="600" height="120"/>
+<text class="node-title title-eval" x="1000" y="452">Heuristic evaluator</text>
+<text class="node-sub subtitle-eval" x="1000" y="480">Flags impossible stretches</text>
+<text class="node-sub subtitle-eval" x="1000" y="505">(code, no LLM call)</text>
+
+<!-- edge 3->4 -->
+<path class="edge-path" d="M1000,530 L1000,595"/>
+
+<!-- Node 4: Critic agent -->
+<rect class="node-rect eval" x="700" y="600" width="600" height="150"/>
+<text class="node-title title-eval" x="1000" y="642">Critic agent</text>
+<text class="node-sub subtitle-eval" x="1000" y="670">Reconciles ghost/overtone notes</text>
+<text class="node-sub subtitle-eval" x="1000" y="695">against reference + audio evidence</text>
+<text class="node-sub subtitle-eval" x="1000" y="720">(loudness, chord fit, likely_overtone)</text>
+
+<!-- edge 4->5 -->
+<path class="edge-path" d="M1000,750 L1000,815"/>
+<rect class="edge-label-bg" x="925" y="768" width="240" height="26"/>
+<text class="edge-label" x="1045" y="787">legitimate diff / ambiguous</text>
+
+<!-- Node 5: Human review -->
+<rect class="node-rect human" x="700" y="820" width="600" height="140"/>
+<text class="node-title title-human" x="1000" y="862">Human review</text>
+<text class="node-sub subtitle-human" x="1000" y="890">Hand-position tradeoffs,</text>
+<text class="node-sub subtitle-human" x="1000" y="915">general feedback, accept/revise</text>
+
+<!-- edge 5->6 -->
+<path class="edge-path" d="M1000,960 L1000,1025"/>
+<rect class="edge-label-bg" x="960" y="978" width="80" height="26"/>
+<text class="edge-label" x="1000" y="997">accept</text>
+
+<!-- Node 6: Finalized tab -->
+<rect class="node-rect neutral" x="700" y="1030" width="600" height="110"/>
+<text class="node-title title-neutral" x="1000" y="1075">Finalized tab</text>
+<text class="node-sub subtitle-neutral" x="1000" y="1108">Written to markdown, as today</text>
+
+<!-- Loop 1: heuristic evaluator -> generator (impossible stretch), short loop on left -->
+<path class="edge-path" d="M700,470 C 550,470 550,275 695,275"/>
+<rect class="edge-label-bg" x="490" y="355" width="180" height="26"/>
+<text class="edge-label" x="580" y="374">impossible stretch</text>
+
+<!-- Loop 2: critic agent -> generator (confirmed extraneous), medium loop on left -->
+<path class="edge-path" d="M700,675 C 430,675 430,265 695,265"/>
+<rect class="edge-label-bg" x="330" y="465" width="200" height="26"/>
+<text class="edge-label" x="430" y="484">confirmed extraneous</text>
+
+<!-- Loop 3: human review -> generator (revise), long loop on left -->
+<path class="edge-path" d="M700,890 C 240,890 240,255 695,255"/>
+<rect class="edge-label-bg" x="150" y="565" width="180" height="26"/>
+<text class="edge-label" x="240" y="584">revise (user feedback)</text>
+
+<!-- Termination note -->
+<text class="node-sub" x="1000" y="1170" text-anchor="middle" fill="var(--edge-label)" font-size="19px">Every loop re-enters at the generator and re-traverses evaluator → critic → human.</text>
+<text class="node-sub" x="1000" y="1200" text-anchor="middle" fill="var(--edge-label)" font-size="19px">Each loop capped at 3-4 iterations; on cap, output best attempt with issues flagged inline.</text>
+
+</svg>

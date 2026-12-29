@@ -1,0 +1,29 @@
+# This repo holds the tool only, never song content (tabs, lyrics, audio, note data).
+# Everything is ignored by default and files are allowed back in one by one, so a new
+# tab saved into this folder can't be committed by accident.
+# To add a new project file, add a "!/filename" line below.
+/*
+
+# Code
+!/tab_pipeline_v2.py
+!/lesson_pipeline.py
+!/router.py
+!/tabenv-env-requirements.txt
+
+# Docs
+!/README.md
+!/tab-generator-architecture.md
+!/tab_generator_graph_v3.svg
+!/.gitignore
+
+# AI agent instructions (the SKILL.md files only)
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/guitar-tab*/
+/.claude/skills/guitar-tab*/*
+!/.claude/skills/guitar-tab*/SKILL.md
+
+# Kept out by the rules above: tab-pipeline-run/, handoff/, "Cowork task .../",
+# finished tabs (*.md), gear.md, __pycache__/, .DS_Store
